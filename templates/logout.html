@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    @keyframes fadeOutCheck { 0% { opacity:1; transform: scale(1); } 50% { opacity:1; transform: scale(1.05); } 100% { opacity:1; transform: scale(1); } }
+    .logout-box { text-align: center; padding: 3rem; animation: fadeOutCheck 0.7s ease-out; }
+    .checkmark { font-size: 4rem; color: #28a745; }
+</style>
+<div class="card logout-box">
+    <div class="checkmark">✓</div>
+    <h2>Successfully Signed Out</h2>
+    <p>Your session has been ended securely.</p>
+    <a href="{{ url_for('login') }}" class="btn" style="margin-top:1rem;">Return to Sign In</a>
+</div>
+{% endblock %}

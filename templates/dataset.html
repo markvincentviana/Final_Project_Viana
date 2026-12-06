@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📂 Dataset & Processing Pipeline</h1>
+<div class="card">
+    <h2>🔍 Unique Filter Logic</h2>
+    <p><strong>Group A — Enclosed Zone:</strong> Sensor IDs 1, 2, 3 — located in the naturally ventilated section</p>
+    <p><strong>Group B — Ventilated Zone:</strong> Sensor IDs 4, 5, 6 — in the enclosed/control section</p>
+</div>
+<div class="card">
+    <h2>🧹 Data Cleaning Summary</h2>
+    <ul>
+        <li>✅ Converted timestamps to datetime format</li>
+        <li>✅ Dropped rows with missing temperature/humidity values</li>
+        <li>✅ Removed exact duplicate records</li>
+        <li>✅ Applied IQR method (1.5×) to flag and remove temperature outliers</li>
+    </ul>
+</div>
+<div class="card">
+    <h2>📊 Comparison Groups</h2>
+    <table style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <tr style="background:#2c5f2d; color:white;">
+            <th style="padding:0.7rem; text-align:left;">Group</th>
+            <th style="padding:0.7rem; text-align:left;">Sensor IDs</th>
+            <th style="padding:0.7rem; text-align:left;">Description</th>
+        </tr>
+        <tr style="border-bottom:1px solid #ddd;">
+            <td style="padding:0.7rem;">Enclosed Zone</td>
+            <td style="padding:0.7rem;">1, 2, 3</td>
+            <td style="padding:0.7rem;">Minimal air exchange — control section</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ddd;">
+            <td style="padding:0.7rem;">Ventilated Zone</td>
+            <td style="padding:0.7rem;">4, 5, 6</td>
+            <td style="padding:0.7rem;">Natural airflow — treatment section</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

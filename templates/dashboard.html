@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📊 Research Dashboard — AGR-04</h1>
+<p>Welcome, <strong>{{ current_user.username }}</strong>! Below are the climate analysis results.</p>
+
+<div class="card">
+    <h2>📋 Dataset Summary</h2>
+    <p><strong>Source:</strong> IoT Greenhouse Climate Sensor Data</p>
+    <p><strong>Filter Logic:</strong> Sensors 1–3 = Enclosed Zone | Sensors 4–6 = Ventilated Zone</p>
+    <p><strong>Variables Analyzed:</strong> Temperature (°C), Relative Humidity (%)</p>
+</div>
+
+<div class="card">
+    <h2>📈 Statistical Results</h2>
+    <p><em>Run the pipeline in terminal first to populate these values — or add a route that calls pipeline functions.</em></p>
+    <div class="grid">
+        <div class="stat-box">
+            <div class="stat-value">~24.1°C</div>
+            <div>Enclosed Avg Temp</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">~24.8°C</div>
+            <div>Ventilated Avg Temp</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">~69.5%</div>
+            <div>Enclosed Avg Humidity</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">~65.8%</div>
+            <div>Ventilated Avg Humidity</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📉 Static Visualizations</h2>
+    <p>1. Temperature Distribution</p>
+    <img src="{{ url_for('static', filename='../outputs/static/1_temperature_distribution.png') }}" alt="Temperature Distribution">
+    
+    <p>2. Humidity Boxplot</p>
+    <img src="{{ url_for('static', filename='../outputs/static/2_humidity_boxplot.png') }}" alt="Humidity Boxplot">
+    
+    <p>3. Temperature vs Humidity Scatter</p>
+    <img src="{{ url_for('static', filename='../outputs/static/3_temp_humidity_scatter.png') }}" alt="Scatter Plot">
+</div>
+
+<div class="card">
+    <h2>🎬 Data Animations</h2>
+    <p><strong>Animation 1:</strong> Hourly Temperature Trend — shows temperature evolution throughout the day for both zones.</p>
+    <p>📁 Open in browser: <code>outputs/animations/hourly_temp_trend.html</code></p>
+    
+    <p style="margin-top:1rem;"><strong>Animation 2:</strong> Daily Average Temperature Comparison — bars update by date showing zone differences.</p>
+    <p>📁 Open in browser: <code>outputs/animations/daily_temp_comparison.html</code></p>
+</div>
+
+<a href="{{ url_for('logout') }}" class="btn">Sign Out</a>
+{% endblock %}
+<!-- Temperature Distribution Graph -->
+<h3>📊 Temperature Distribution</h3>
+<img src="{{ url_for('static', filename='1_temperature_distribution.png') }}" alt="Temperature Distribution" style="max-width: 100%; margin: 10px 0;">
+
+<!-- Humidity Boxplot Graph -->
+<h3>📊 Humidity Comparison</h3>
+<img src="{{ url_for('static', filename='2_humidity_boxplot.png') }}" alt="Humidity Boxplot" style="max-width: 100%; margin: 10px 0;">
+
+<!-- Temperature vs Humidity Scatter Graph -->
+<h3>📊 Temperature vs Humidity</h3>
+<img src="{{ url_for('static', filename='3_temp_humidity_scatter.png') }}" alt="Temp vs Humidity Scatter" style="max-width: 100%; margin: 10px 0;">
+
+<!-- Animation 1 Link -->
+<h3>🎬 Animation 1: Hourly Temperature Trend</h3>
+<p>
+    <a href="{{ url_for('static', filename='animations/hourly_temp_trend.html') }}" target="_blank" class="btn">
+        📂 Open in New Tab
+    </a>
+</p>
+
+<!-- Animation 2 Link -->
+<h3>🎬 Animation 2: Daily Temperature Comparison</h3>
+<p>
+    <a href="{{ url_for('static', filename='animations/daily_temp_comparison.html') }}" target="_blank" class="btn">
+        📂 Open in New Tab
+    </a>
+</p>

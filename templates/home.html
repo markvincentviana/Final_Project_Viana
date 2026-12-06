@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h1>🌿 Engineering Data Analytics — Web Application</h1>
+    <h3>Topic ID: AGR-04 — Micro Climate Volatility</h3>
+    <p><strong>Student:</strong> Viana, 1953</p>
+    <p><strong>Course:</strong> Computer Programming 1 — Final Project</p>
+</div>
+<div class="card">
+    <h2>📌 Project Overview</h2>
+    <p>This application analyzes microclimate differences between two zones of a greenhouse:
+    <strong>Enclosed Section</strong> vs <strong>Ventilated Section</strong>. We examine temperature and humidity patterns,
+    variability, and relationships across sensor groups and time.</p>
+    <p><strong>Research Question:</strong> How does natural ventilation affect temperature and humidity stability within a controlled agricultural environment?</p>
+    {% if not current_user.is_authenticated %}
+    <div style="margin-top:1.5rem;">
+        <a href="{{ url_for('signup') }}" class="btn">Create Account</a>
+        <a href="{{ url_for('login') }}" class="btn">Sign In</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

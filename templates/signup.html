@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    @keyframes slideUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+    .auth-card { max-width: 420px; margin: 3rem auto; animation: slideUp 0.6s ease-out; }
+    input { width: 100%; padding: 0.7rem; margin: 0.4rem 0 1rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    label { font-weight: 500; }
+    .error { color: #dc3545; font-size: 0.85rem; margin-top: -0.5rem; margin-bottom: 0.5rem; }
+</style>
+<div class="card auth-card">
+    <h2 style="text-align:center;">🌱 Create Account</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.username.label }}<br>
+            {{ form.username() }}
+            {% for err in form.username.errors %}<span class="error">{{ err }}</span>{% endfor %}
+        </div>
+        <div>
+            {{ form.email.label }}<br>
+            {{ form.email() }}
+            {% for err in form.email.errors %}<span class="error">{{ err }}</span>{% endfor %}
+        </div>
+        <div>
+            {{ form.password.label }}<br>
+            {{ form.password() }}
+            {% for err in form.password.errors %}<span class="error">{{ err }}</span>{% endfor %}
+        </div>
+        <div>
+            {{ form.password2.label }}<br>
+            {{ form.password2() }}
+            {% for err in form.password2.errors %}<span class="error">{{ err }}</span>{% endfor %}
+        </div>
+        {{ form.submit(class="btn", style="width:100%; font-size:1rem;") }}
+    </form>
+    <p style="text-align:center; margin-top:1rem;">Already registered? <a href="{{ url_for('login') }}">Sign In →</a></p>
+</div>
+{% endblock %}
